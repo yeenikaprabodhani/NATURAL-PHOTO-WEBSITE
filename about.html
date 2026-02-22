@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | NatureLens</title>
+    <!-- Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navigation -->
+    <nav class="bg-white/95 shadow-md fixed w-full z-50 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center gap-2">
+                        <i class="fa-solid fa-leaf text-brand-500 text-3xl"></i>
+                        <span class="font-bold text-2xl tracking-tight text-gray-900">Nature<span
+                                class="text-brand-500">Lens</span></span>
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="text-gray-600 hover:text-brand-500 transition font-medium">Home</a>
+                    <a href="gallery.html" class="text-gray-600 hover:text-brand-500 transition font-medium">Gallery</a>
+                    <a href="about.html" class="text-brand-600 font-medium">About</a>
+                    <a href="contact.html" class="text-gray-600 hover:text-brand-500 transition font-medium">Contact</a>
+                    <a href="gallery.html"
+                        class="bg-brand-500 hover:bg-brand-600 text-white px-5 py-2.5 rounded-full font-medium transition shadow-lg shadow-brand-500/30">Explore
+                        Free Photos</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-gray-900 focus:outline-none text-2xl">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full left-0 shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="index.html"
+                    class="block px-3 py-2 text-gray-600 hover:text-brand-500 hover:bg-gray-50 rounded-md font-medium">Home</a>
+                <a href="gallery.html"
+                    class="block px-3 py-2 text-gray-600 hover:text-brand-500 hover:bg-gray-50 rounded-md font-medium">Gallery</a>
+                <a href="about.html" class="block px-3 py-2 text-brand-600 font-medium bg-brand-50 rounded-md">About</a>
+                <a href="contact.html"
+                    class="block px-3 py-2 text-gray-600 hover:text-brand-500 hover:bg-gray-50 rounded-md font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="pt-32 pb-16 bg-white border-b border-gray-100 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5"
+            style="background-image: url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center;">
+        </div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Our Mission</h1>
+            <p class="text-lg text-gray-600 leading-relaxed">We aim to provide the world's most stunning collection of
+                natural photography. Connect people with the unparalleled beauty of Mother Nature, while giving talented
+                creators a platform to showcase their art.</p>
+        </div>
+    </div>
+
+    <!-- About Content Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="md:w-1/2 relative">
+                    <div class="rounded-2xl overflow-hidden shadow-2xl relative z-10">
+                        <img src="https://images.unsplash.com/photo-1542044896530-05d85be9b11a?auto=format&fit=crop&w=800&q=80"
+                            alt="Photographer in nature" class="w-full h-[500px] object-cover">
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 w-64 h-64 bg-brand-100 rounded-full z-0"></div>
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-6">Connecting Creators with Enthusiasts</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">NatureLens started as a passion project for
+                        environment lovers. Today, it serves millions of views every month, offering a free platform
+                        where anyone can find and download incredibly curated photography of flowers, wildlife,
+                        landscapes, herbs, and majestic places.</p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">We carefully moderate the uploads to maintain peak
+                        quality. For those looking to support the infrastructure, we offer premium advertisement spaces
+                        and an upcoming premium membership for raw photo downloads.</p>
+
+                    <div class="grid grid-cols-2 gap-6 mt-10">
+                        <div>
+                            <h3 class="text-4xl font-bold text-brand-500 mb-2">50k+</h3>
+                            <p class="text-gray-500 text-sm font-medium">Curated Photos</p>
+                        </div>
+                        <div>
+                            <h3 class="text-4xl font-bold text-brand-500 mb-2">2M+</h3>
+                            <p class="text-gray-500 text-sm font-medium">Monthly Views</p>
+                        </div>
+                        <div>
+                            <h3 class="text-4xl font-bold text-brand-500 mb-2">10k+</h3>
+                            <p class="text-gray-500 text-sm font-medium">Active Creators</p>
+                        </div>
+                        <div>
+                            <h3 class="text-4xl font-bold text-brand-500 mb-2">100%</h3>
+                            <p class="text-gray-500 text-sm font-medium">Free Downloads</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center gap-2 mb-4 md:mb-0">
+                <i class="fa-solid fa-leaf text-brand-500 text-2xl"></i>
+                <span class="font-bold text-xl tracking-tight">Nature<span class="text-brand-500">Lens</span></span>
+            </div>
+            <div class="text-gray-500 text-sm">
+                &copy; 2026 NatureLens. Enjoy the beauty of nature.
+            </div>
+            <div class="flex space-x-4 mt-4 md:mt-0">
+                <a href="#" class="text-gray-400 hover:text-white transition"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

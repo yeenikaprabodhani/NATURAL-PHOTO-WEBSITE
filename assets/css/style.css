@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1; 
+}
+::-webkit-scrollbar-thumb {
+    background: #10b981; 
+    border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #059669; 
+}
+
+/* Image hover effect */
+.photo-card {
+    overflow: hidden;
+    position: relative;
+    border-radius: 0.75rem;
+}
+.photo-card img {
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.photo-card:hover img {
+    transform: scale(1.08);
+}
+.photo-overlay {
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.photo-card:hover .photo-overlay {
+    opacity: 1;
+}
+
+/* Masonry layout for gallery */
+.masonry-grid {
+    column-count: 3;
+    column-gap: 1.5rem;
+}
+.masonry-item {
+    break-inside: avoid;
+    margin-bottom: 1.5rem;
+    position: relative;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: #eee; /* Loading placeholder color */
+}
+
+@media (max-width: 1024px) {
+    .masonry-grid {
+        column-count: 2;
+    }
+}
+@media (max-width: 640px) {
+    .masonry-grid {
+        column-count: 1;
+    }
+}
+
+/* Category Filters active state */
+.filter-btn.active {
+    background-color: #10b981;
+    color: white;
+    border-color: #10b981;
+}

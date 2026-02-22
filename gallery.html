@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | NatureLens</title>
+    <!-- Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navigation -->
+    <nav class="bg-white/95 shadow-md fixed w-full z-50 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center gap-2">
+                        <i class="fa-solid fa-leaf text-brand-500 text-3xl"></i>
+                        <span class="font-bold text-2xl tracking-tight text-gray-900">Nature<span
+                                class="text-brand-500">Lens</span></span>
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="text-gray-600 hover:text-brand-500 transition font-medium">Home</a>
+                    <a href="gallery.html" class="text-brand-600 font-medium">Gallery</a>
+                    <a href="about.html" class="text-gray-600 hover:text-brand-500 transition font-medium">About</a>
+                    <a href="contact.html" class="text-gray-600 hover:text-brand-500 transition font-medium">Contact</a>
+                    <a href="gallery.html"
+                        class="bg-brand-500 hover:bg-brand-600 text-white px-5 py-2.5 rounded-full font-medium transition shadow-lg shadow-brand-500/30">Explore
+                        Free Photos</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-gray-900 focus:outline-none text-2xl">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full left-0 shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="index.html"
+                    class="block px-3 py-2 text-gray-600 hover:text-brand-500 hover:bg-gray-50 rounded-md font-medium">Home</a>
+                <a href="gallery.html"
+                    class="block px-3 py-2 text-brand-600 font-medium bg-brand-50 rounded-md">Gallery</a>
+                <a href="about.html"
+                    class="block px-3 py-2 text-gray-600 hover:text-brand-500 hover:bg-gray-50 rounded-md font-medium">About</a>
+                <a href="contact.html"
+                    class="block px-3 py-2 text-gray-600 hover:text-brand-500 hover:bg-gray-50 rounded-md font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="pt-32 pb-16 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Complete Natural Photo Collection</h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-10">Download stunning, high-resolution natural photos
+                completely free. Support creators by leaving a like and sharing.</p>
+
+            <!-- Category Filters -->
+            <div class="flex flex-wrap justify-center gap-3 mb-4">
+                <button
+                    class="filter-btn active px-6 py-2 rounded-full border border-gray-200 text-gray-700 font-medium hover:border-brand-500 hover:text-brand-600 transition"
+                    data-filter="all">All Photos</button>
+                <button
+                    class="filter-btn px-6 py-2 rounded-full border border-gray-200 text-gray-700 font-medium hover:border-brand-500 hover:text-brand-600 transition"
+                    data-filter="flowers">Flowers</button>
+                <button
+                    class="filter-btn px-6 py-2 rounded-full border border-gray-200 text-gray-700 font-medium hover:border-brand-500 hover:text-brand-600 transition"
+                    data-filter="animals">Animals</button>
+                <button
+                    class="filter-btn px-6 py-2 rounded-full border border-gray-200 text-gray-700 font-medium hover:border-brand-500 hover:text-brand-600 transition"
+                    data-filter="herbs">Herbs & Plants</button>
+                <button
+                    class="filter-btn px-6 py-2 rounded-full border border-gray-200 text-gray-700 font-medium hover:border-brand-500 hover:text-brand-600 transition"
+                    data-filter="places">Famous Places</button>
+                <button
+                    class="filter-btn px-6 py-2 rounded-full border border-gray-200 text-gray-700 font-medium hover:border-brand-500 hover:text-brand-600 transition"
+                    data-filter="environment">Environment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ad Space -->
+    <div class="max-w-7xl mx-auto px-4 py-6">
+        <div
+            class="w-full bg-indigo-50/50 rounded-xl p-4 border border-indigo-100 border-dashed text-center cursor-pointer hover:bg-indigo-50 transition flex items-center justify-center min-h-[90px]">
+            <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400 block mb-1">Sponsored
+                    placement</span>
+                <span class="text-gray-500 text-sm">Your premium advertisement here</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Masonry Grid -->
+    <section class="py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="masonry-grid" id="gallery-container">
+
+                <!-- Item 1: Flowers -->
+                <div class="masonry-item transition-all duration-300 group" data-category="flowers">
+                    <img src="https://images.unsplash.com/photo-1490750967868-88cb4ecb070f?auto=format&fit=crop&w=600&q=80"
+                        class="w-full h-auto object-cover" alt="Flower">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <div class="flex justify-between items-end">
+                            <div class="text-white">
+                                <p class="font-medium text-lg">Spring Bloom</p>
+                                <p class="text-xs text-brand-300">by Anna C.</p>
+                            </div>
+                            <button
+                                data-url="https://images.unsplash.com/photo-1490750967868-88cb4ecb070f?auto=format&fit=crop&w=2000&q=80"
+                                data-name="flower.jpg"
+                                class="download-btn bg-brand-500 hover:bg-brand-600 text-white w-10 h-10 rounded-full flex items-center justify-center transition shadow-lg">
+                                <i class="fa-solid fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2: Animals -->
+                <div class="masonry-item transition-all duration-300 group" data-category="animals">
+                    <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=600&q=80"
+                        class="w-full h-auto object-cover" alt="Lion">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <div class="flex justify-between items-end">
+                            <div class="text-white">
+                                <p class="font-medium text-lg">Majestic Lion</p>
+                                <p class="text-xs text-brand-300">by wild_pixels</p>
+                            </div>
+                            <button
+                                data-url="https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=2000&q=80"
+                                data-name="lion.jpg"
+                                class="download-btn bg-brand-500 hover:bg-brand-600 text-white w-10 h-10 rounded-full flex items-center justify-center transition shadow-lg">
+                                <i class="fa-solid fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3: Places -->
+                <div class="masonry-item transition-all duration-300 group" data-category="places">
+                    <img src="https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?auto=format&fit=crop&w=600&q=80"
+                        class="w-full h-auto object-cover" alt="Mountains">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <div class="flex justify-between items-end">
+                            <div class="text-white">
+                                <p class="font-medium text-lg">Epic View</p>
+                                <p class="text-xs text-brand-300">by J. Denver</p>
+                            </div>
+                            <button
+                                data-url="https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?auto=format&fit=crop&w=2000&q=80"
+                                data-name="mountains.jpg"
+                                class="download-btn bg-brand-500 hover:bg-brand-600 text-white w-10 h-10 rounded-full flex items-center justify-center transition shadow-lg">
+                                <i class="fa-solid fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4: Environment -->
+                <div class="masonry-item transition-all duration-300 group" data-category="environment">
+                    <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=600&q=80"
+                        class="w-full h-auto object-cover" alt="Forest">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <div class="flex justify-between items-end">
+                            <div class="text-white">
+                                <p class="font-medium text-lg">Morning Moss</p>
+                                <p class="text-xs text-brand-300">by Tim Walker</p>
+                            </div>
+                            <button
+                                data-url="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2000&q=80"
+                                data-name="forest.jpg"
+                                class="download-btn bg-brand-500 hover:bg-brand-600 text-white w-10 h-10 rounded-full flex items-center justify-center transition shadow-lg">
+                                <i class="fa-solid fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 5: Herbs -->
+                <div class="masonry-item transition-all duration-300 group" data-category="herbs">
+                    <img src="https://images.unsplash.com/photo-1515150144380-bca9f1650ed9?auto=format&fit=crop&w=600&q=80"
+                        class="w-full h-auto object-cover" alt="Herbs">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <div class="flex justify-between items-end">
+                            <div class="text-white">
+                                <p class="font-medium text-lg">Fresh Herbs</p>
+                                <p class="text-xs text-brand-300">by EcoLife</p>
+                            </div>
+                            <button
+                                data-url="https://images.unsplash.com/photo-1515150144380-bca9f1650ed9?auto=format&fit=crop&w=2000&q=80"
+                                data-name="herbs.jpg"
+                                class="download-btn bg-brand-500 hover:bg-brand-600 text-white w-10 h-10 rounded-full flex items-center justify-center transition shadow-lg">
+                                <i class="fa-solid fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 6: Animals -->
+                <div class="masonry-item transition-all duration-300 group" data-category="animals">
+                    <img src="https://images.unsplash.com/photo-1456926631375-92c8ce872def?auto=format&fit=crop&w=600&q=80"
+                        class="w-full h-auto object-cover" alt="Leopard">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <div class="flex justify-between items-end">
+                            <div class="text-white">
+                                <p class="font-medium text-lg">Leopard at Rest</p>
+                                <p class="text-xs text-brand-300">by SafariSnaps</p>
+                            </div>
+                            <button
+                                data-url="https://images.unsplash.com/photo-1456926631375-92c8ce872def?auto=format&fit=crop&w=2000&q=80"
+                                data-name="leopard.jpg"
+                                class="download-btn bg-brand-500 hover:bg-brand-600 text-white w-10 h-10 rounded-full flex items-center justify-center transition shadow-lg">
+                                <i class="fa-solid fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 7: Environment -->
+                <div class="masonry-item transition-all duration-300 group" data-category="environment">
+                    <img src="https://images.unsplash.com/photo-1426604966848-d7adac402bff?auto=format&fit=crop&w=600&q=80"
+                        class="w-full h-auto object-cover" alt="Lake">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <div class="flex justify-between items-end">
+                            <div class="text-white">
+                                <p class="font-medium text-lg">Serene Lake</p>
+                                <p class="text-xs text-brand-300">by Calmness</p>
+                            </div>
+                            <button
+                                data-url="https://images.unsplash.com/photo-1426604966848-d7adac402bff?auto=format&fit=crop&w=2000&q=80"
+                                data-name="lake.jpg"
+                                class="download-btn bg-brand-500 hover:bg-brand-600 text-white w-10 h-10 rounded-full flex items-center justify-center transition shadow-lg">
+                                <i class="fa-solid fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 8: Flowers -->
+                <div class="masonry-item transition-all duration-300 group" data-category="flowers">
+                    <img src="https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?auto=format&fit=crop&w=600&q=80"
+                        class="w-full h-auto object-cover" alt="Sunflower">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <div class="flex justify-between items-end">
+                            <div class="text-white">
+                                <p class="font-medium text-lg">Sunflowers</p>
+                                <p class="text-xs text-brand-300">by Sunny D.</p>
+                            </div>
+                            <button
+                                data-url="https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?auto=format&fit=crop&w=2000&q=80"
+                                data-name="sunflower.jpg"
+                                class="download-btn bg-brand-500 hover:bg-brand-600 text-white w-10 h-10 rounded-full flex items-center justify-center transition shadow-lg">
+                                <i class="fa-solid fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 9: Places -->
+                <div class="masonry-item transition-all duration-300 group" data-category="places">
+                    <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=600&q=80"
+                        class="w-full h-auto object-cover" alt="Waterfall">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <div class="flex justify-between items-end">
+                            <div class="text-white">
+                                <p class="font-medium text-lg">Hidden Falls</p>
+                                <p class="text-xs text-brand-300">by Explorer_99</p>
+                            </div>
+                            <button
+                                data-url="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2000&q=80"
+                                data-name="waterfall.jpg"
+                                class="download-btn bg-brand-500 hover:bg-brand-600 text-white w-10 h-10 rounded-full flex items-center justify-center transition shadow-lg">
+                                <i class="fa-solid fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-16 text-center">
+                <button
+                    class="bg-white border-2 border-brand-500 text-brand-600 hover:bg-brand-50 px-8 py-3 rounded-full font-bold transition shadow-sm">
+                    Load More Photos <i class="fa-solid fa-spinner ml-2 opacity-0 group-hover:opacity-100"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Footer -->
+    <section class="py-16 bg-white border-t border-gray-100 mt-10">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">Want exclusive raw files?</h2>
+            <p class="text-gray-600 mb-8">Upgrade to premium and get access to highest resolution RAW files, no daily
+                limits, and support independent photographers.</p>
+            <button
+                class="bg-gray-900 hover:bg-black text-white px-8 py-3.5 rounded-full font-bold transition shadow-lg">
+                View Premium Plans
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center gap-2 mb-4 md:mb-0">
+                <i class="fa-solid fa-leaf text-brand-500 text-2xl"></i>
+                <span class="font-bold text-xl tracking-tight">Nature<span class="text-brand-500">Lens</span></span>
+            </div>
+            <div class="text-gray-500 text-sm">
+                &copy; 2026 NatureLens. Enjoy the beauty of nature.
+            </div>
+            <div class="flex space-x-4 mt-4 md:mt-0">
+                <a href="#" class="text-gray-400 hover:text-white transition"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const filterParam = params.get('filter');
+
+            if (filterParam) {
+                const btn = document.querySelector(`.filter-btn[data-filter="${filterParam}"]`);
+                if (btn) {
+                    // Slight delay to ensure main.js has attached its listeners, 
+                    // or just click it after a tiny timeout.
+                    setTimeout(() => btn.click(), 100);
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
